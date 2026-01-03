@@ -1,0 +1,18 @@
+services:
+  login_logout_002:
+    build: .
+    container_name: login_logout_002
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    networks:
+      - login_logout_002-nw
+      - postgres-server-docker_database-nw
+    depends_on: []
+
+networks:
+  login_logout_002-nw:
+    external: true
+  postgres-server-docker_database-nw:
+    external: true

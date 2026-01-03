@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title or "Auth App" }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md bg-white shadow-md rounded-lg p-6">
+
+    {% if flash %}
+      <div
+        class="mb-4 px-4 py-3 rounded text-white
+        {% if flash.category == 'success' %}bg-green-500{% endif %}
+        {% if flash.category == 'error' %}bg-red-500{% endif %}">
+        {{ flash.message }}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+  </div>
+</body>
+</html>
